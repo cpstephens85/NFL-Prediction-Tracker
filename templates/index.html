@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NFL Prediction Tracker</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="{{ url_for('static', filename='script.js') }}"
+            defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>NFL Prediction Tracker</h1>
+        <p>Make your picks. Track your performance.</p>
+    </header>
+
+    <main class="container">
+
+        <!-- Login and Registration -->
+
+        <section id="auth-section" class="panel auth-panel">
+
+            <h2 id="auth-title">Log In</h2>
+
+            <form id="auth-form">
+
+                <label for="username">Username</label>
+                <input type="text" id="username"
+                       autocomplete="username" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" required>
+
+                <button type="submit" id="auth-submit">
+                    Log In
+                </button>
+
+            </form>
+
+            <p id="auth-message" role="status"></p>
+
+            <p id="auth-prompt">Don't have an account?</p>
+
+            <button type="button" id="auth-toggle"
+                    class="secondary-button">
+                Create Account
+            </button>
+
+        </section>
+
+        <!-- Main Application -->
+
+        <div id="app-section" hidden>
+
+            <section class="panel account-bar">
+
+                <p>Welcome, <strong id="display-username"></strong></p>
+
+                <button id="logout-button"
+                        class="secondary-button">
+                    Log Out
+                </button>
+
+            </section>
+
+            <!-- Navigation -->
+
+            <nav class="navigation">
+
+                <button id="predictions-nav" class="active">
+                    Make Predictions
+                </button>
+
+                <button id="results-nav">
+                    View Predictions &amp; Results
+                </button>
+
+                <button id="progress-nav">
+                    Season Progress
+                </button>
+
+            </nav>
+
+            <!-- Season and Week Selection -->
+
+            <section class="panel filters">
+
+                <div class="filter-group">
+                    <label for="season-select">Season</label>
+                    <select id="season-select"></select>
+                </div>
+
+                <div class="filter-group" id="week-filter">
+                    <label for="week-select">Week</label>
+                    <select id="week-select"></select>
+                </div>
+
+            </section>
+
+            <p id="app-message" role="status"></p>
+
+            <!-- Make Predictions -->
+
+            <section id="predictions-section" class="panel">
+
+                <h2>Make Your Predictions</h2>
+
+                <p class="section-description">
+                    Select the team you think will win each matchup.
+                </p>
+
+                <div id="games-container" class="games-container">
+                </div>
+
+                <button id="save-predictions"
+                        class="primary-button">
+                    Save Predictions
+                </button>
+
+            </section>
+
+            <!-- View Predictions and Results -->
+
+            <section id="results-section" class="panel" hidden>
+
+                <h2>Predictions &amp; Results</h2>
+
+                <p class="section-description">
+                    Compare your predictions with actual game results.
+                </p>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <span id="weekly-correct"
+                              class="stat-value correct">0</span>
+                        <span>Correct</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <span id="weekly-incorrect"
+                              class="stat-value incorrect">0</span>
+                        <span>Incorrect</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <span id="weekly-accuracy"
+                              class="stat-value">0%</span>
+                        <span>Weekly Accuracy</span>
+                    </div>
+
+                </div>
+
+                <div id="results-container" class="games-container">
+                </div>
+
+            </section>
+
+            <!-- Season Progress -->
+
+            <section id="progress-section" class="panel" hidden>
+
+                <h2>Season Progress</h2>
+
+                <p class="section-description">
+                    Track your prediction performance throughout the season.
+                </p>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <span id="season-correct"
+                              class="stat-value correct">0</span>
+                        <span>Correct</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <span id="season-total"
+                              class="stat-value">0</span>
+                        <span>Evaluated Predictions</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <span id="season-accuracy"
+                              class="stat-value">0%</span>
+                        <span>Season Accuracy</span>
+                    </div>
+
+                </div>
+
+                <h3>Overall Prediction Accuracy</h3>
+
+                <progress id="accuracy-progress"
+                          value="0" max="100">
+                </progress>
+
+                <p id="progress-summary"></p>
+
+                <p class="section-description">
+                    Pending games and ties are excluded from accuracy
+                    calculations.
+                </p>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer>
+
+        <p>NFL Prediction Tracker</p>
+
+        <p>
+            Created for educational purposes.
+            Not affiliated with or endorsed by the NFL or its teams.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
